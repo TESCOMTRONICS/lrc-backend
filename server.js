@@ -14,7 +14,15 @@ const PORT = 3000;
 const JWT_SECRET = 'lrc-secret-key-2024';
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: [
+        'https://lrc-public.netlify.app',  
+        'https://lrc-admin.netlify.app',   
+        'http://localhost:5500',
+        'http://127.0.0.1:5500'
+    ],
+    credentials: true
+}));
 app.use(express.json());
 
 // In-memory database
